@@ -1,0 +1,110 @@
+Карусель изображений с автоматическим переключением слайдов и настройкой прозрачности (для Тильды)
+
+<!-- ********************************************************************** -->
+<!-- Карусель изображений с автоматическим переключением слайдов            -->
+<!-- и настройкой прозрачности                                              -->
+<!-- ********************************************************************** -->
+<!-- Этот код создает слайдер с индивидуальной прозрачностью для каждого    -->
+<!-- изображения. JavaScript добавляет слайды и контролирует плавное        -->
+<!-- переключение по таймеру, а CSS задает стили и накладывает              -->
+<!-- прозрачность.                                                          -->
+<!-- ********************************************************************** -->
+<script>
+// Настройки слайдера
+const sliderSettings = {
+    slideDuration: 5000, // продолжительность показа одного слайда (в мс)
+    fadeDuration: 1000, // длительность плавного перехода (в мс)
+    transitionTimingFunction: 'ease-in-out' // метод плавности перехода
+};
+
+// Пути к изображениям и настройки прозрачности
+const imageConfigs = [
+    { path: "https://static.tildacdn.com/tild3338-3466-4339-a163-386239613131/01.jpg", opacity: 0 },
+    { path: "https://static.tildacdn.com/tild3731-3466-4666-a138-333264633761/02.jpg", opacity: 0 },
+    { path: "https://static.tildacdn.com/tild3139-6538-4135-b562-623235636437/03.jpg", opacity: 0 },
+    { path: "https://static.tildacdn.com/tild3637-6566-4234-a161-663266363939/04.jpg", opacity: 0 },
+    { path: "https://static.tildacdn.com/tild6534-3965-4866-b437-353764356665/05.jpg", opacity: 0 },
+    { path: "https://static.tildacdn.com/tild3261-6333-4137-b032-353132306330/06.jpg", opacity: 0 }
+];
+</script>
+<style>
+.uc-slider {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.uc-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity var(--fade-duration) var(--transition-timing-function); /* плавный переход */
+}
+
+.uc-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.uc-slide.active {
+    opacity: 1; /* видимый слайд */
+}
+
+/* тень наложения */
+.uc-slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0); /* индивидуальная прозрачность */
+    pointer-events: none;
+}
+</style>
+<div class="uc-slider">
+    <!-- Слайды добавляются через JavaScript -->
+</div>
+<script>
+(function() {
+    var sliderContainer = document.querySelector('.uc-slider');
+
+    // Устанавливаем CSS-переменные для плавного перехода на основе настроек
+    document.documentElement.style.setProperty('--fade-duration', sliderSettings.fadeDuration + 'ms');
+    document.documentElement.style.setProperty('--transition-timing-function', sliderSettings.transitionTimingFunction);
+
+    imageConfigs.forEach(function(config, index) {
+        var slideDiv = document.createElement('div');
+        slideDiv.classList.add('uc-slide');
+        if (index === 0) slideDiv.classList.add('active'); // первый слайд активный
+
+        var img = document.createElement('img');
+        img.src = config.path;
+        img.alt = 'Joy Sun: Слайд ' + (index + 1);
+
+        // наложение с прозрачностью для каждого слайда
+        var overlay = document.createElement('div');
+        overlay.classList.add('uc-slide-overlay');
+        overlay.style.backgroundColor = 'rgba(0, 0, 0, ' + config.opacity + ')';
+
+        slideDiv.appendChild(img);
+        slideDiv.appendChild(overlay);
+        sliderContainer.appendChild(slideDiv);
+    });
+
+    var slides = document.querySelectorAll('.uc-slide');
+    var currentSlide = 0;
+
+    function showNextSlide() {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+    }
+
+    setInterval(showNextSlide, sliderSettings.slideDuration); // таймер переключения слайдов
+})();
+</script>

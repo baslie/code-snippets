@@ -1,0 +1,15 @@
+Меняем «Phone» на «Телефон» в блоке BF905A (Тильда)
+
+<!-- ********************************************************************** -->
+<!-- Меняем «Phone» на «Телефон» в блоке BF905A (Тильда)                    -->
+<!-- ********************************************************************** -->
+<style>
+a.t825__phone ~ div.t825__messenger-descr {
+    color: transparent;
+}
+a.t825__phone ~ div.t825__messenger-descr:after {
+    content: "Телефон";
+    color: #17181e; /* set color to original text color */
+    margin-left: -30px; /* margin-left equals length of text we're replacing */
+}
+</style>

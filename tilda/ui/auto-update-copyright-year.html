@@ -1,0 +1,21 @@
+Меняем год в копирайте в блоке с классом "uc-copyright" (Тильда)
+
+<!-- ********************************************************************** -->
+<!-- Меняем год в копирайте в блоке с классом "uc-copyright" (Тильда)       -->
+<!-- ********************************************************************** -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const startYear = '2014';
+        const className = 'uc-copyright';
+        const currentYear = new Date().getFullYear(); // Получаем текущий год
+
+        // Находим элемент <strong> внутри заданного класса
+        const copyrightElement = document.querySelector(`.${className} strong`);
+
+        // Если элемент найден, обновляем его содержимое и стиль
+        if (copyrightElement) {
+            copyrightElement.innerHTML = `© ${startYear}&ndash;${currentYear}`;
+            copyrightElement.style.fontWeight = '300';
+        }
+    });
+</script>

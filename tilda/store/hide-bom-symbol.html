@@ -1,0 +1,73 @@
+Скрытие символа BOM на карточках Тильды
+
+<!-- ********************************************************************** -->
+<!-- Скрытие символа BOM на карточках Тильды                                -->
+<!-- ********************************************************************** -->
+<script>
+(function() {
+    // Список классов для проверки
+    var classesToCheck = [
+        't-card__uptitle',
+        't-card__title',
+        't-card__descr'
+    ];
+
+    // Список классов, при наличии которых блок не будет скрыт
+    var classesToSkip = [
+        'do-not-hide',
+        'always-show'
+    ];
+
+    t_onReady(function() {
+        setTimeout(function() {
+            var checkCount = 0;
+            var maxChecks = 20;
+            var checkInterval = setInterval(function() {
+                var selector = classesToCheck.map(function(className) {
+                    return '.' + className;
+                }).join(', ');
+
+                var elements = document.querySelectorAll(selector);
+                checkCount++;
+
+                if (elements.length > 0) {
+                    elements.forEach(function(element) {
+                        var shouldSkip = classesToSkip.some(function(className) {
+                            return element.classList.contains(className);
+                        });
+
+                        if (!shouldSkip) {
+                            var textContent = element.textContent.trim();
+                            
+                            if (textContent === '' || textContent === '\uFEFF') {
+                                element.style.display = 'none';
+                                
+                                // Найти родительский элемент t774__content
+                                var parentContent = element.closest('.t774__content');
+                                if (parentContent) {
+                                    parentContent.style.height = 'auto';
+                                }
+                            }
+                        }
+                    });
+
+                    // Проверка всех t774__content блоков
+                    var contentBlocks = document.querySelectorAll('.t774__content');
+                    contentBlocks.forEach(function(block) {
+                        var visibleElements = block.querySelectorAll(selector + ':not([style*="display: none"])');
+                        if (visibleElements.length === 0) {
+                            block.style.height = 'auto';
+                        }
+                    });
+
+                    clearInterval(checkInterval);
+                }
+
+                if (checkCount >= maxChecks) {
+                    clearInterval(checkInterval);
+                }
+            }, 50);
+        }, 800);
+    });
+})();
+</script>
